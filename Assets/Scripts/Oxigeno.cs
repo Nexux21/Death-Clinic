@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Oxigeno : MonoBehaviour
@@ -57,7 +56,19 @@ public class Oxigeno : MonoBehaviour
 
     void Start()
     {
-        oxigenoActual = oxigenoMaximo;
+        // Si ya había oxígeno guardado (vengo de otra escena), continúo desde ahí,
+        // con las recargas que me quedaban
+        if (Escenas.TieneOxigenoGuardado)
+        {
+            oxigenoActual = Mathf.Min(Escenas.OxigenoGuardado, oxigenoMaximo);
+            recargasDisponibles = Escenas.RecargasGuardadas;
+        }
+        else
+        {
+            oxigenoActual = oxigenoMaximo;
+        }
+
+        Guardar();
         activo = iniciarAutomaticamente;
         ActualizarVisual();
     }
@@ -76,12 +87,19 @@ public class Oxigeno : MonoBehaviour
         {
             oxigenoActual = 0f;
             activo = false;
+            Escenas.GuardarOxigeno(0f, recargasDisponibles);
             ActualizarVisual();
-            SceneManager.LoadScene(escenaGameOver);
+            Escenas.IrAGameOver(escenaGameOver);
             return;
         }
 
+        Guardar();
         ActualizarVisual();
+    }
+
+    void Guardar()
+    {
+        Escenas.GuardarOxigeno(oxigenoActual, recargasDisponibles);
     }
 
     void ActualizarVisual()
@@ -115,6 +133,7 @@ public class Oxigeno : MonoBehaviour
         else
             oxigenoActual = Mathf.Min(oxigenoMaximo, oxigenoActual + cantidadRecarga);
 
+        Guardar();
         alRecargar.Invoke();
         ActualizarVisual();
     }
@@ -125,5 +144,6 @@ public class Oxigeno : MonoBehaviour
     public void GastarOxigeno(float cantidad)
     {
         oxigenoActual = Mathf.Max(0f, oxigenoActual - cantidad);
+        Guardar();
     }
 }

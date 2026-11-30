@@ -21,9 +21,18 @@ public class Hueso : MonoBehaviour
     [SerializeField] private float temblor = 0.05f;
     [SerializeField] private UnityEvent alDesintegrarse;
 
+    [Header("Identificación")]
+    [Tooltip("Opcional. Si lo dejas vacío se usa nombre + posición")]
+    [SerializeField] private string idHueso = "";
+
+    [Header("Depuración")]
+    [SerializeField] private bool mostrarMensajes = true;
+
     private Collider2D col;
     private SpriteRenderer sr;
     private bool desintegrando;
+    private bool yaDestruido;
+    private string idFinal;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reiniciar()
@@ -36,10 +45,32 @@ public class Hueso : MonoBehaviour
         col = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
         if (senal != null) senal.SetActive(false);
+
+        // El id se calcula una sola vez, antes de que el hueso se mueva
+        idFinal = idHueso != ""
+            ? idHueso
+            : gameObject.name + "@" +
+              transform.position.x.ToString("F1") + "," +
+              transform.position.y.ToString("F1");
+
+        // Si ya lo destruí antes de salir de esta escena, no debe volver a aparecer
+        if (Escenas.HuesoYaDestruido(idFinal))
+        {
+            if (mostrarMensajes)
+                Debug.Log("[Hueso] Ya estaba destruido, se elimina: " + idFinal);
+
+            yaDestruido = true;
+            Destroy(gameObject);
+        }
+        else if (mostrarMensajes)
+        {
+            Debug.Log("[Hueso] Aparece (no estaba destruido): " + idFinal);
+        }
     }
 
     void OnEnable()
     {
+        if (yaDestruido) return;
         Todos.Add(this);
     }
 
@@ -50,7 +81,7 @@ public class Hueso : MonoBehaviour
 
     void Update()
     {
-        if (desintegrando) return;
+        if (desintegrando || yaDestruido) return;
 
         bool herramientaCerca = HayHerramientaCorrecta();
 
@@ -60,6 +91,7 @@ public class Hueso : MonoBehaviour
         if (herramientaCerca && Input.GetKeyDown(tecla))
             StartCoroutine(Desintegrar());
     }
+
     bool HayHerramientaCorrecta()
     {
         Herramienta herramienta = Herramienta.HerramientaActual;
@@ -78,6 +110,11 @@ public class Hueso : MonoBehaviour
         desintegrando = true;
         if (senal != null) senal.SetActive(false);
         col.enabled = false;
+
+        // Se registra de inmediato, aunque cambies de escena a mitad del efecto
+        Escenas.RegistrarHuesoDestruido(idFinal);
+        if (mostrarMensajes)
+            Debug.Log("[Hueso] Registrado como destruido: " + idFinal);
 
         Vector3 posInicial = transform.position;
         Vector3 escalaInicial = transform.localScale;

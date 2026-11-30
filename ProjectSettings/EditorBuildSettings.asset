@@ -15,6 +15,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Minijuego1.unity
     guid: 7e57e517b12b15b4dbfedf0634c37bbc
   - enabled: 1
+    path: Assets/Scenes/Minijuego2.unity
+    guid: c2f5f463803be5e4290b3f8ee327f3b5
+  - enabled: 1
+    path: Assets/Scenes/Minijuego3.unity
+    guid: 44db65fc061f5ab4db144bccbe49efe2
+  - enabled: 1
     path: Assets/Scenes/Victory.unity
     guid: 9cc72d352ec5c1f48a03db117676e93a
   - enabled: 1

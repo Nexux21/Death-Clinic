@@ -1,9 +1,8 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class Tiempo : MonoBehaviour
+public class Temporizador : MonoBehaviour
 {
     [Header("Tiempo")]
     [SerializeField] private float tiempoTotal = 60f;
@@ -44,7 +43,12 @@ public class Tiempo : MonoBehaviour
 
     void Start()
     {
-        tiempoRestante = tiempoTotal;
+        // Si ya había tiempo guardado (vengo de otra escena), continúo desde ahí
+        tiempoRestante = Escenas.TieneTiempoGuardado
+            ? Mathf.Min(Escenas.TiempoGuardado, tiempoTotal)
+            : tiempoTotal;
+
+        Escenas.GuardarTiempo(tiempoRestante);
         corriendo = iniciarAutomaticamente;
         ActualizarVisual();
     }
@@ -59,11 +63,13 @@ public class Tiempo : MonoBehaviour
         {
             tiempoRestante = 0f;
             corriendo = false;
+            Escenas.GuardarTiempo(0f);
             ActualizarVisual();
-            SceneManager.LoadScene(escenaGameOver);
+            Escenas.IrAGameOver(escenaGameOver);
             return;
         }
 
+        Escenas.GuardarTiempo(tiempoRestante);
         ActualizarVisual();
     }
 
@@ -94,10 +100,12 @@ public class Tiempo : MonoBehaviour
     public void RestarTiempo(float segundos)
     {
         tiempoRestante = Mathf.Max(0f, tiempoRestante - segundos);
+        Escenas.GuardarTiempo(tiempoRestante);
     }
 
     public void SumarTiempo(float segundos)
     {
         tiempoRestante = Mathf.Min(tiempoTotal, tiempoRestante + segundos);
+        Escenas.GuardarTiempo(tiempoRestante);
     }
 }
