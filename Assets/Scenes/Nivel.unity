@@ -422,8 +422,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 29, y: -135}
-  m_SizeDelta: {x: 49.3956, y: 249.6339}
+  m_AnchoredPosition: {x: 29, y: -172.48}
+  m_SizeDelta: {x: 49.3956, y: 324.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &78390802
 MonoBehaviour:
@@ -5397,7 +5397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b81f15467774b6b4dafa009589508d6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tiempo
-  tiempoTotal: 180
+  tiempoTotal: 120
   iniciarAutomaticamente: 1
   barra: {fileID: 1089101858}
   colorBarra:
@@ -7138,7 +7138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46dda14eddbc03b4590caaf481fb11fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Oxigeno
-  oxigenoMaximo: 150
+  oxigenoMaximo: 120
   consumoPorSegundo: 1
   iniciarAutomaticamente: 1
   recargasDisponibles: 1
@@ -7382,8 +7382,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 772.23926, y: -133.54657}
-  m_SizeDelta: {x: 45.2042, y: 249.6339}
+  m_AnchoredPosition: {x: 772.23926, y: -172.01}
+  m_SizeDelta: {x: 45.2042, y: 326.57}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2007765694
 MonoBehaviour:
