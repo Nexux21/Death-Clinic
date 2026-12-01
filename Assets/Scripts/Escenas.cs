@@ -9,14 +9,11 @@ public static class Escenas
     private static string ultimoNivel;
     private static HashSet<string> zonasCompletadas = new HashSet<string>();
     private static HashSet<string> huesosDestruidos = new HashSet<string>();
-<<<<<<< HEAD
 
     // Recursos que persisten entre escenas (-1 = sin guardar)
     private static float tiempoGuardado = -1f;
     private static float oxigenoGuardado = -1f;
     private static int recargasGuardadas = -1;
-=======
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
 
     // Se ejecuta SIEMPRE al darle Play, aunque Reload Domain esté desactivado
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -26,24 +23,17 @@ public static class Escenas
         ultimoNivel = null;
     }
 
-<<<<<<< HEAD
     // Borra todo el progreso del nivel (zonas, huesos, tiempo y oxígeno)
-=======
-    // Borra todo el progreso del nivel (zonas y huesos)
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
     public static void ReiniciarProgreso()
     {
         escenaAnterior = null;
         zonaPendiente = null;
         zonasCompletadas.Clear();
         huesosDestruidos.Clear();
-<<<<<<< HEAD
 
         tiempoGuardado = -1f;
         oxigenoGuardado = -1f;
         recargasGuardadas = -1;
-=======
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
     }
 
     // Ir a otra escena recordando de dónde vengo y qué zona la activó
@@ -90,7 +80,6 @@ public static class Escenas
         return huesosDestruidos.Contains(SceneManager.GetActiveScene().name + "/" + idHueso);
     }
 
-<<<<<<< HEAD
     // --- Tiempo ---
 
     public static bool TieneTiempoGuardado => tiempoGuardado > 0f;
@@ -109,8 +98,6 @@ public static class Escenas
         recargasGuardadas = recargas;
     }
 
-=======
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
     // --- Game Over, Retry y Menú ---
 
     // Úsalo en vez de SceneManager.LoadScene("GameOver")

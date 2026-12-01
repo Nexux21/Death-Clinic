@@ -3,8 +3,8 @@ guid: 900485ec7d5bb2b48b026ef846bab5ee
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3274275652253198533
-    second: Vientre_0
+      213: -8076375492940915978
+    second: vientre_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Vientre_0
+      name: vientre_0
       rect:
         serializedVersion: 2
         x: 51
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5c8234d9b50907d20800000000000000
-      internalID: 3274275652253198533
+      spriteID: 6fa16969743faef80800000000000000
+      internalID: -8076375492940915978
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Vientre_0: 3274275652253198533
+      vientre_0: -8076375492940915978
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -22,28 +22,17 @@ public class Hueso : MonoBehaviour
     [SerializeField] private UnityEvent alDesintegrarse;
 
     [Header("Identificación")]
-<<<<<<< HEAD
     [Tooltip("Opcional. Si lo dejas vacío se usa nombre + posición")]
     [SerializeField] private string idHueso = "";
 
     [Header("Depuración")]
     [SerializeField] private bool mostrarMensajes = true;
 
-=======
-    [Tooltip("Único por hueso (si lo dejas vacío usa el nombre del objeto)")]
-    [SerializeField] private string idHueso = "";
-
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
     private Collider2D col;
     private SpriteRenderer sr;
     private bool desintegrando;
     private bool yaDestruido;
-<<<<<<< HEAD
     private string idFinal;
-=======
-
-    private string IdFinal => idHueso != "" ? idHueso : gameObject.name;
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reiniciar()
@@ -57,7 +46,6 @@ public class Hueso : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         if (senal != null) senal.SetActive(false);
 
-<<<<<<< HEAD
         // El id se calcula una sola vez, antes de que el hueso se mueva
         idFinal = idHueso != ""
             ? idHueso
@@ -78,14 +66,6 @@ public class Hueso : MonoBehaviour
         {
             Debug.Log("[Hueso] Aparece (no estaba destruido): " + idFinal);
         }
-=======
-        // Si ya lo destruí antes de salir de esta escena, no debe volver a aparecer
-        if (Escenas.HuesoYaDestruido(IdFinal))
-        {
-            yaDestruido = true;
-            Destroy(gameObject);
-        }
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
     }
 
     void OnEnable()
@@ -131,15 +111,10 @@ public class Hueso : MonoBehaviour
         if (senal != null) senal.SetActive(false);
         col.enabled = false;
 
-<<<<<<< HEAD
         // Se registra de inmediato, aunque cambies de escena a mitad del efecto
         Escenas.RegistrarHuesoDestruido(idFinal);
         if (mostrarMensajes)
             Debug.Log("[Hueso] Registrado como destruido: " + idFinal);
-=======
-        // Se registra ya, para que cuente como destruido aunque cambies de escena a mitad
-        Escenas.RegistrarHuesoDestruido(IdFinal);
->>>>>>> 999221cd7680b189f601ee5884516ab9d134c559
 
         Vector3 posInicial = transform.position;
         Vector3 escalaInicial = transform.localScale;
