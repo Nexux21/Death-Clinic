@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 65664cd1ccb5a5042838a1682e9f92fc
+guid: 888724e94887fd54fbe48b200cad849d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1482163281092360976
-    second: bolitas de dorado Acido_0
+      213: 7771884317452019344
+    second: camilla 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bolitas de dorado Acido_0
+      name: camilla 1_0
       rect:
         serializedVersion: 2
-        x: 115
-        y: 89
-        width: 267
-        height: 142
+        x: 119
+        y: 0
+        width: 1299
+        height: 1500
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0f4cc53495c4e6be0800000000000000
-      internalID: -1482163281092360976
+      spriteID: 09628290c974bdb60800000000000000
+      internalID: 7771884317452019344
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bolitas de dorado Acido_0: -1482163281092360976
+      camilla 1_0: 7771884317452019344
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

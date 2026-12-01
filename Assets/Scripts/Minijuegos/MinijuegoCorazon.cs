@@ -59,7 +59,7 @@ public class MinijuegoCorazon : MonoBehaviour
 
             if (hit != null)
             {
-                Circulo circulo = hit.GetComponent<Circulo>();
+                CirculoClic circulo = hit.GetComponent<CirculoClic>();
                 if (circulo != null)
                 {
                     Destroy(circulo.gameObject);
@@ -77,7 +77,7 @@ public class MinijuegoCorazon : MonoBehaviour
             Random.Range(-tamanoArea.y / 2f, tamanoArea.y / 2f));
 
         GameObject nuevo = Instantiate(circuloPrefab, pos, Quaternion.identity);
-        nuevo.GetComponent<Circulo>().Iniciar(this, duracionCirculo);
+        nuevo.GetComponent<CirculoClic>().Iniciar(this, duracionCirculo);
         circulosActivos++;
     }
 
@@ -107,7 +107,7 @@ public class MinijuegoCorazon : MonoBehaviour
         activo = false;
 
         // Quitar los círculos que sigan en pantalla
-        foreach (Circulo c in FindObjectsByType<Circulo>(FindObjectsSortMode.None))
+        foreach (CirculoClic c in FindObjectsByType<CirculoClic>(FindObjectsSortMode.None))
             Destroy(c.gameObject);
 
         if (panelFinal != null) panelFinal.SetActive(true);

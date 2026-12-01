@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Circulo : MonoBehaviour
+public class CirculoClic : MonoBehaviour
 {
     private MinijuegoCorazon minijuego;
     private float duracion = 2f;
