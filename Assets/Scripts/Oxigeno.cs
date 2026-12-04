@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class Oxigeno : MonoBehaviour
+public class Oxigeno : MonoBehaviour, IRecursoLimitado
 {
     [Header("Oxígeno")]
     [SerializeField] private float oxigenoMaximo = 60f;
@@ -35,6 +35,11 @@ public class Oxigeno : MonoBehaviour
     private bool activo;
 
     public bool PuedeRecargar => recargasDisponibles > 0 && oxigenoActual > 0f;
+
+    // --- IRecursoLimitado ---
+    public float Porcentaje => oxigenoMaximo > 0f ? oxigenoActual / oxigenoMaximo : 0f;
+
+    public void Consumir(float cantidad) => GastarOxigeno(cantidad);
 
     void Reset()
     {
@@ -146,4 +151,4 @@ public class Oxigeno : MonoBehaviour
         oxigenoActual = Mathf.Max(0f, oxigenoActual - cantidad);
         Guardar();
     }
-}
+}

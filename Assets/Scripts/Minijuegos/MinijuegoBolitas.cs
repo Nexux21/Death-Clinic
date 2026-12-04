@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 [System.Serializable]
@@ -11,7 +10,7 @@ public class CarrilRitmo
     public Color color = Color.white;
 }
 
-public class MinijuegoBolitas : MonoBehaviour
+public class MinijuegoBolitas : MinijuegoBase
 {
     [Header("Carriles (uno por tecla)")]
     [SerializeField]
@@ -34,35 +33,27 @@ public class MinijuegoBolitas : MonoBehaviour
     [Tooltip("Margen de error para acertar (más alto = más fácil)")]
     [SerializeField] private float tolerancia = 0.7f;
 
-    [Header("Puntaje")]
-    [SerializeField] private int puntajeObjetivo = 15;
-    [SerializeField] private TextMeshProUGUI textoPuntaje;
-
-    [Header("Al terminar")]
-    [Tooltip("Panel a pantalla completa (debe estar desactivado en la Hierarchy)")]
-    [SerializeField] private GameObject panelFinal;
-    [Tooltip("Si está activo, esperas a que un botón del panel llame a Continuar()")]
-    [SerializeField] private bool esperarBoton = false;
-    [Tooltip("Segundos que se ve el panel antes de volver al nivel")]
-    [SerializeField] private float retrasoVolver = 2.5f;
-
     private readonly List<Notas> notas = new List<Notas>();
     private SpriteRenderer[] receptoresSr;
     private float[] flash;
     private float tiempoSiguiente = 1f;
-    private int puntaje;
-    private bool activo = true;
 
     private float YLinea => carriles[0].receptor.position.y;
 
-    void Start()
+    // Valores por defecto al añadir el componente en el editor
+    void Reset()
+    {
+        puntajeObjetivo = 15;
+        retrasoVolver = 2.5f;
+    }
+
+    protected override bool Preparar()
     {
         // Comprobar que todo está configurado
         if (carriles == null || carriles.Length == 0 || notaPrefab == null)
         {
             Debug.LogError("Falta configurar los carriles o el prefab de la nota.");
-            activo = false;
-            return;
+            return false;
         }
 
         foreach (CarrilRitmo c in carriles)
@@ -70,8 +61,7 @@ public class MinijuegoBolitas : MonoBehaviour
             if (c.receptor == null)
             {
                 Debug.LogError("A un carril le falta el Receptor.");
-                activo = false;
-                return;
+                return false;
             }
         }
 
@@ -80,15 +70,12 @@ public class MinijuegoBolitas : MonoBehaviour
         for (int i = 0; i < carriles.Length; i++)
             receptoresSr[i] = carriles[i].receptor.GetComponent<SpriteRenderer>();
 
-        if (panelFinal != null) panelFinal.SetActive(false);
-        ActualizarTexto();
         ActualizarReceptores();
+        return true;
     }
 
-    void Update()
+    protected override void ActualizarMinijuego()
     {
-        if (!activo) return;
-
         // Aparición de notas
         tiempoSiguiente -= Time.deltaTime;
         if (tiempoSiguiente <= 0f)
@@ -182,40 +169,11 @@ public class MinijuegoBolitas : MonoBehaviour
         }
     }
 
-    void SumarPunto()
+    protected override void LimpiarAlTerminar()
     {
-        puntaje++;
-        ActualizarTexto();
-
-        if (puntaje >= puntajeObjetivo)
-            Terminar();
-    }
-
-    void ActualizarTexto()
-    {
-        if (textoPuntaje != null)
-            textoPuntaje.text = puntaje + " / " + puntajeObjetivo;
-    }
-
-    void Terminar()
-    {
-        activo = false;
-
         foreach (Notas n in notas)
             if (n != null) Destroy(n.gameObject);
         notas.Clear();
-
-        if (panelFinal != null) panelFinal.SetActive(true);
-
-        if (!esperarBoton)
-            Invoke(nameof(Continuar), retrasoVolver);
-    }
-
-    // Úsalo también desde un botón del panel (evento On Click)
-    public void Continuar()
-    {
-        CancelInvoke(nameof(Continuar));
-        Escenas.Volver();
     }
 
     // Dibuja en la ventana Scene la línea de golpe, la zona de acierto y el punto de aparición

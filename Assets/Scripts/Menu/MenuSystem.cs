@@ -13,4 +13,12 @@ public class MenuSystem : MonoBehaviour
     {
         Application.Quit();
     }
+    public void Menu()
+    {
+        SceneManager.LoadScene("Menu");
+    }
+    public void Retry()
+    {
+        SceneManager.LoadScene("Nivel");
+    }
 }

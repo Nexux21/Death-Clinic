@@ -3,17 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Hueso : MonoBehaviour
+public class Hueso : ObjetoInteractuable
 {
     // Lista de huesos que siguen en la escena
     public static readonly List<Hueso> Todos = new List<Hueso>();
     public static bool QuedanHuesos => Todos.Count > 0;
-
-    [Header("Uso")]
-    [SerializeField] private string herramientaRequerida = "Jeringa";
-    [SerializeField] private KeyCode tecla = KeyCode.E;
-    [Tooltip("Señal tipo 'Presiona E' (opcional, hijo del hueso)")]
-    [SerializeField] private GameObject senal;
 
     [Header("Desintegración")]
     [SerializeField] private float duracion = 1f;
@@ -28,11 +22,12 @@ public class Hueso : MonoBehaviour
     [Header("Depuración")]
     [SerializeField] private bool mostrarMensajes = true;
 
-    private Collider2D col;
     private SpriteRenderer sr;
     private bool desintegrando;
     private bool yaDestruido;
     private string idFinal;
+
+    protected override bool Habilitado => !desintegrando && !yaDestruido;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reiniciar()
@@ -40,11 +35,16 @@ public class Hueso : MonoBehaviour
         Todos.Clear();
     }
 
-    void Awake()
+    // Valor por defecto al añadir el componente en el editor
+    void Reset()
     {
-        col = GetComponent<Collider2D>();
+        herramientaRequerida = "Jeringa";
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
         sr = GetComponent<SpriteRenderer>();
-        if (senal != null) senal.SetActive(false);
 
         // El id se calcula una sola vez, antes de que el hueso se mueva
         idFinal = idHueso != ""
@@ -79,36 +79,16 @@ public class Hueso : MonoBehaviour
         Todos.Remove(this);
     }
 
-    void Update()
+    // Implementación propia de Interactuar: el hueso se desintegra
+    public override void Interactuar()
     {
-        if (desintegrando || yaDestruido) return;
-
-        bool herramientaCerca = HayHerramientaCorrecta();
-
-        if (senal != null && senal.activeSelf != herramientaCerca)
-            senal.SetActive(herramientaCerca);
-
-        if (herramientaCerca && Input.GetKeyDown(tecla))
-            StartCoroutine(Desintegrar());
-    }
-
-    bool HayHerramientaCorrecta()
-    {
-        Herramienta herramienta = Herramienta.HerramientaActual;
-        if (herramienta == null) return false;
-
-        if (herramientaRequerida != "" &&
-            herramienta.nombreHerramienta != herramientaRequerida)
-            return false;
-
-        Collider2D herramientaCol = herramienta.GetComponent<Collider2D>();
-        return herramientaCol != null && col.Distance(herramientaCol).isOverlapped;
+        StartCoroutine(Desintegrar());
     }
 
     IEnumerator Desintegrar()
     {
         desintegrando = true;
-        if (senal != null) senal.SetActive(false);
+        OcultarSenal();
         col.enabled = false;
 
         // Se registra de inmediato, aunque cambies de escena a mitad del efecto

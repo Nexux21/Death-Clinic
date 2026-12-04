@@ -16,4 +16,4 @@ public class Notas : MonoBehaviour
     {
         transform.position += Vector3.down * velocidad * Time.deltaTime;
     }
-}
+}

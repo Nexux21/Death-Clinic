@@ -1,7 +1,6 @@
-using TMPro;
 using UnityEngine;
 
-public class MinijuegoCorazon : MonoBehaviour
+public class MinijuegoCorazon : MinijuegoBase
 {
     [Header("Círculos")]
     [SerializeField] private GameObject circuloPrefab;
@@ -14,35 +13,32 @@ public class MinijuegoCorazon : MonoBehaviour
     [SerializeField] private Vector2 centroArea = Vector2.zero;
     [SerializeField] private Vector2 tamanoArea = new Vector2(10f, 6f);
 
-    [Header("Puntaje")]
-    [SerializeField] private int puntajeObjetivo = 10;
-    [SerializeField] private TextMeshProUGUI textoPuntaje;
-
-    [Header("Al terminar")]
-    [Tooltip("Panel a pantalla completa (debe estar desactivado en la Hierarchy)")]
-    [SerializeField] private GameObject panelFinal;
-    [Tooltip("Si está activo, esperas a que un botón del panel llame a Continuar()")]
-    [SerializeField] private bool esperarBoton = false;
-    [Tooltip("Segundos que se ve el panel antes de volver al nivel")]
-    [SerializeField] private float retrasoVolver = 2f;
-
     private Camera cam;
-    private int puntaje;
     private int circulosActivos;
     private float temporizadorAparicion;
-    private bool activo = true;
 
-    void Start()
+    // Valores por defecto al añadir el componente en el editor
+    void Reset()
     {
-        cam = Camera.main;
-        if (panelFinal != null) panelFinal.SetActive(false);
-        ActualizarTexto();
+        puntajeObjetivo = 10;
+        retrasoVolver = 2f;
     }
 
-    void Update()
+    protected override bool Preparar()
     {
-        if (!activo) return;
+        cam = Camera.main;
 
+        if (circuloPrefab == null)
+        {
+            Debug.LogError("Falta asignar el Circulo Prefab en MinijuegoCorazon.");
+            return false;
+        }
+
+        return true;
+    }
+
+    protected override void ActualizarMinijuego()
+    {
         // Aparición de círculos
         temporizadorAparicion += Time.deltaTime;
         if (temporizadorAparicion >= intervaloAparicion && circulosActivos < maximoEnPantalla)
@@ -87,40 +83,11 @@ public class MinijuegoCorazon : MonoBehaviour
         circulosActivos--;
     }
 
-    void SumarPunto()
+    protected override void LimpiarAlTerminar()
     {
-        puntaje++;
-        ActualizarTexto();
-
-        if (puntaje >= puntajeObjetivo)
-            Terminar();
-    }
-
-    void ActualizarTexto()
-    {
-        if (textoPuntaje != null)
-            textoPuntaje.text = puntaje + " / " + puntajeObjetivo;
-    }
-
-    void Terminar()
-    {
-        activo = false;
-
         // Quitar los círculos que sigan en pantalla
         foreach (CirculoClic c in FindObjectsByType<CirculoClic>(FindObjectsSortMode.None))
             Destroy(c.gameObject);
-
-        if (panelFinal != null) panelFinal.SetActive(true);
-
-        if (!esperarBoton)
-            Invoke(nameof(Continuar), retrasoVolver);
-    }
-
-    // Úsalo también desde un botón del panel (evento On Click)
-    public void Continuar()
-    {
-        CancelInvoke(nameof(Continuar));
-        Escenas.Volver();
     }
 
     // Dibuja el área de aparición en la ventana Scene

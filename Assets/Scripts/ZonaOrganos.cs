@@ -84,14 +84,28 @@ public class ZonaOrganos : MonoBehaviour
 
     void Completar()
     {
+        // Al ganar, congela tiempo y oxígeno para no perder durante el retraso
+        DetenerRecursos();
+
         alCompletar.Invoke();
 
         if (escenaAlCompletar != "")
             Invoke(nameof(CargarEscena), retraso);
     }
 
+    // Polimorfismo por interfaz: no importa si es el Temporizador o el Oxigeno,
+    // todos los IRecursoLimitado se detienen igual
+    void DetenerRecursos()
+    {
+        foreach (MonoBehaviour mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+        {
+            if (mb is IRecursoLimitado recurso)
+                recurso.Detener();
+        }
+    }
+
     void CargarEscena()
     {
         SceneManager.LoadScene(escenaAlCompletar);
     }
-}
+}

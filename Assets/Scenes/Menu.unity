@@ -191,7 +191,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -198938125430884413, guid: 6eec64a15bec5c84489fa39bb2d66598, type: 3}
+  m_Sprite: {fileID: 2061519584413172738, guid: 72da85786f9f8884dbf72958a3335f4b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -266,7 +266,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Play
+  m_text: '
 
 '
   m_isRightToLeft: 0
@@ -384,8 +384,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5091455, y: 0.5}
-  m_AnchoredPosition: {x: 158.27507, y: -62.0109}
-  m_SizeDelta: {x: 239.1469, y: 56.3195}
+  m_AnchoredPosition: {x: 223.85652, y: -27.86551}
+  m_SizeDelta: {x: 214.9691, y: 55.7315}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1042587348
 MonoBehaviour:
@@ -463,7 +463,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6208176927266180224, guid: 658ea47cdac915c4b86f56e10e84a0df, type: 3}
+  m_Sprite: {fileID: -5412910156287300836, guid: d7dec9064677c4547af774ced758258e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -538,9 +538,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Exit
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -656,8 +654,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 160.30017, y: -121.38358}
-  m_SizeDelta: {x: 223.9904, y: 49.5951}
+  m_AnchoredPosition: {x: 227.52, y: -89.3}
+  m_SizeDelta: {x: 222.28, y: 52.2843}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1405050521
 MonoBehaviour:
@@ -735,7 +733,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1922979618149193216, guid: 3b7b2145b268b5f4cb8ea9bf3aafb0a6, type: 3}
+  m_Sprite: {fileID: 1208040086343421634, guid: 047999126a7cd1341804ab49f402f509, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

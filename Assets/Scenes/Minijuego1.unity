@@ -239,17 +239,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feaf8b527f8b5d645b421ab8ca58be2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinijuegoCorazon
+  puntajeObjetivo: 10
+  textoPuntaje: {fileID: 0}
+  panelFinal: {fileID: 926252942}
+  esperarBoton: 0
+  retrasoVolver: 0.5
   circuloPrefab: {fileID: 4980295229824708574, guid: 72651efae2796634abab54120902a374, type: 3}
   intervaloAparicion: 0.7
   maximoEnPantalla: 6
   duracionCirculo: 1.5
   centroArea: {x: 0, y: 0}
   tamanoArea: {x: 21.5, y: 9}
-  puntajeObjetivo: 10
-  textoPuntaje: {fileID: 0}
-  panelFinal: {fileID: 926252942}
-  esperarBoton: 0
-  retrasoVolver: 0.5
 --- !u!4 &492625225
 Transform:
   m_ObjectHideFlags: 0
@@ -350,8 +350,8 @@ Transform:
   m_GameObject: {fileID: 685416240}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.16, y: -0.04, z: 0}
-  m_LocalScale: {x: 4.2938, y: 3.1987, z: 1}
+  m_LocalPosition: {x: 0.04, y: 0.04, z: 0}
+  m_LocalScale: {x: 6.1316533, y: 4.626533, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -438,7 +438,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4067957523847620855, guid: c213f1b8fc678624d9682e3803742e65, type: 3}
+  m_Sprite: {fileID: 387077736785493074, guid: e76e157d7947ad840b397aebcf658331, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

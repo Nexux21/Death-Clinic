@@ -130,4 +130,4 @@ public static class Escenas
         ultimoNivel = null;
         SceneManager.LoadScene(escenaMenu);
     }
-}
+}

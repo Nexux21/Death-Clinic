@@ -43,4 +43,4 @@ public class Mouse : MonoBehaviour
     {
         Cursor.visible = true;
     }
-}
+}

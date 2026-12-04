@@ -33,4 +33,4 @@ public class CirculoClic : MonoBehaviour
             Destroy(gameObject);
         }
     }
-}
+}

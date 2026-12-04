@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 531319117986d5340b0240fa242af37b
+guid: 047999126a7cd1341804ab49f402f509
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4953354646655294191
-    second: WhatsApp Image 2026-12-01 at 1.57.58 PM_0
+      213: 1208040086343421634
+    second: image_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WhatsApp Image 2026-12-01 at 1.57.58 PM_0
+      name: image_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 844
-        height: 467
+        width: 657
+        height: 257
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 115a49f5136224bb0800000000000000
-      internalID: -4953354646655294191
+      spriteID: 2ce8eecde02d3c010800000000000000
+      internalID: 1208040086343421634
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      WhatsApp Image 2026-12-01 at 1.57.58 PM_0: -4953354646655294191
+      image_0: 1208040086343421634
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

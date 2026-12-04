@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Temporizador : MonoBehaviour
+public class Temporizador : MonoBehaviour, IRecursoLimitado
 {
     [Header("Tiempo")]
     [SerializeField] private float tiempoTotal = 60f;
@@ -22,6 +22,11 @@ public class Temporizador : MonoBehaviour
 
     private float tiempoRestante;
     private bool corriendo;
+
+    // --- IRecursoLimitado ---
+    public float Porcentaje => tiempoTotal > 0f ? tiempoRestante / tiempoTotal : 0f;
+
+    public void Consumir(float cantidad) => RestarTiempo(cantidad);
 
     void Reset()
     {
@@ -108,4 +113,4 @@ public class Temporizador : MonoBehaviour
         tiempoRestante = Mathf.Min(tiempoTotal, tiempoRestante + segundos);
         Escenas.GuardarTiempo(tiempoRestante);
     }
-}
+}

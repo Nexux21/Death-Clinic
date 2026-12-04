@@ -15,4 +15,4 @@ public class TerminarOperacion : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Return))
             Terminar();
     }
-}
+}
