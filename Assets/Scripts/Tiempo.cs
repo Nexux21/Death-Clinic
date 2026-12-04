@@ -8,6 +8,12 @@ public class Temporizador : MonoBehaviour, IRecursoLimitado
     [SerializeField] private float tiempoTotal = 60f;
     [SerializeField] private bool iniciarAutomaticamente = true;
 
+    [Header("Dificultad progresiva")]
+    [Tooltip("Cuánto se acelera el tiempo por cada minijuego completado (0.25 = +25%)")]
+    [SerializeField] private float aceleracionPorMinijuego = 0.25f;
+    [Tooltip("Velocidad máxima permitida (3 = tres veces más rápido)")]
+    [SerializeField] private float velocidadMaxima = 3f;
+
     [Header("Barra")]
     [Tooltip("Imagen con Image Type = Filled")]
     [SerializeField] private Image barra;
@@ -24,6 +30,10 @@ public class Temporizador : MonoBehaviour, IRecursoLimitado
     private bool corriendo;
 
     // --- IRecursoLimitado ---
+    // 1 = velocidad normal. Sube con cada minijuego completado
+    public float Velocidad =>
+        Mathf.Min(velocidadMaxima, 1f + aceleracionPorMinijuego * Escenas.MinijuegosCompletados);
+
     public float Porcentaje => tiempoTotal > 0f ? tiempoRestante / tiempoTotal : 0f;
 
     public void Consumir(float cantidad) => RestarTiempo(cantidad);
@@ -62,7 +72,7 @@ public class Temporizador : MonoBehaviour, IRecursoLimitado
     {
         if (!corriendo) return;
 
-        tiempoRestante -= Time.deltaTime;
+        tiempoRestante -= Time.deltaTime * Velocidad;
 
         if (tiempoRestante <= 0f)
         {

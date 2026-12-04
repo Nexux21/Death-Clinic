@@ -67,6 +67,9 @@ public static class Escenas
         return zonasCompletadas.Contains(idZona);
     }
 
+    // Cuántos minijuegos (zonas) se han completado en esta partida
+    public static int MinijuegosCompletados => zonasCompletadas.Count;
+
     // --- Huesos ---
     // La clave incluye el nombre de la escena para que no se mezclen entre niveles
 
