@@ -398,7 +398,7 @@ MonoBehaviour:
   velocidadNota: 12
   intervaloMin: 0.5
   intervaloMax: 1.1
-  distanciaAparicion: 10
+  distanciaAparicion: 11
   tolerancia: 0.8
   probabilidadLarga: 0.2
   multiplicadorLargo: 3

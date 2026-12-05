@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,15 @@ public static class Escenas
     private static string ultimoNivel;
     private static HashSet<string> zonasCompletadas = new HashSet<string>();
     private static HashSet<string> huesosDestruidos = new HashSet<string>();
+    private static Dictionary<string, DepositoOrgano> organosDepositados =
+        new Dictionary<string, DepositoOrgano>();
+
+    // Dónde quedó un órgano depositado
+    public struct DepositoOrgano
+    {
+        public string idBandeja;
+        public Vector3 posicion;
+    }
 
     // Recursos que persisten entre escenas (-1 = sin guardar)
     private static float tiempoGuardado = -1f;
@@ -30,10 +40,36 @@ public static class Escenas
         zonaPendiente = null;
         zonasCompletadas.Clear();
         huesosDestruidos.Clear();
+        organosDepositados.Clear();
 
         tiempoGuardado = -1f;
         oxigenoGuardado = -1f;
         recargasGuardadas = -1;
+    }
+
+    // --- Carga segura de escenas ---
+
+    // Carga una escena y avisa (sin romper el juego) si no se puede.
+    // Devuelve true si la carga empezó bien.
+    public static bool CargarEscena(string nombre)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(nombre))
+                throw new ArgumentException("El nombre de la escena está vacío.");
+
+            if (!Application.CanStreamedLevelBeLoaded(nombre))
+                throw new ArgumentException("La escena '" + nombre +
+                    "' no está en Build Profiles (Scenes In Build) o el nombre no coincide.");
+
+            SceneManager.LoadScene(nombre);
+            return true;
+        }
+        catch (ArgumentException ex)
+        {
+            Debug.LogError("[Escenas] No se pudo cargar la escena: " + ex.Message);
+            return false;
+        }
     }
 
     // Ir a otra escena recordando de dónde vengo y qué zona la activó
@@ -41,7 +77,13 @@ public static class Escenas
     {
         escenaAnterior = SceneManager.GetActiveScene().name;
         zonaPendiente = idZona;
-        SceneManager.LoadScene(escenaDestino);
+
+        // Si la escena no existe, nos quedamos donde estamos sin dejar datos a medias
+        if (!CargarEscena(escenaDestino))
+        {
+            escenaAnterior = null;
+            zonaPendiente = null;
+        }
     }
 
     // Volver a la escena anterior, marcando la zona como completada
@@ -53,13 +95,17 @@ public static class Escenas
             return;
         }
 
-        if (!string.IsNullOrEmpty(zonaPendiente))
-            zonasCompletadas.Add(zonaPendiente);
+        string zonaCompletada = zonaPendiente;
+        if (!string.IsNullOrEmpty(zonaCompletada))
+        {
+            zonasCompletadas.Add(zonaCompletada);
+            EventosJuego.LanzarCompletarMinijuego(zonaCompletada);
+        }
 
         string destino = escenaAnterior;
         escenaAnterior = null;
         zonaPendiente = null;
-        SceneManager.LoadScene(destino);
+        CargarEscena(destino);
     }
 
     public static bool EstaCompletada(string idZona)
@@ -83,6 +129,21 @@ public static class Escenas
         return huesosDestruidos.Contains(SceneManager.GetActiveScene().name + "/" + idHueso);
     }
 
+    // --- Órganos depositados ---
+    // Se guarda en qué bandeja y en qué posición quedó cada órgano
+
+    public static void RegistrarOrganoDepositado(string idOrgano, string idBandeja, Vector3 posicion)
+    {
+        organosDepositados[SceneManager.GetActiveScene().name + "/" + idOrgano] =
+            new DepositoOrgano { idBandeja = idBandeja, posicion = posicion };
+    }
+
+    public static bool TryObtenerDeposito(string idOrgano, out DepositoOrgano deposito)
+    {
+        return organosDepositados.TryGetValue(
+            SceneManager.GetActiveScene().name + "/" + idOrgano, out deposito);
+    }
+
     // --- Tiempo ---
 
     public static bool TieneTiempoGuardado => tiempoGuardado > 0f;
@@ -101,7 +162,17 @@ public static class Escenas
         recargasGuardadas = recargas;
     }
 
-    // --- Game Over, Retry y Menú ---
+    // --- Victoria, Game Over, Retry y Menú ---
+
+    // Úsalo en vez de SceneManager.LoadScene("Victory")
+    public static void IrAVictoria(string escenaVictoria)
+    {
+        // Lo que sobraba en el temporizador (0 si no hay temporizador en el nivel)
+        float tiempoRestante = tiempoGuardado > 0f ? tiempoGuardado : 0f;
+
+        EventosJuego.LanzarGanar(tiempoRestante);
+        CargarEscena(escenaVictoria);
+    }
 
     // Úsalo en vez de SceneManager.LoadScene("GameOver")
     public static void IrAGameOver(string escenaGameOver)
@@ -111,7 +182,8 @@ public static class Escenas
             ? escenaAnterior
             : SceneManager.GetActiveScene().name;
 
-        SceneManager.LoadScene(escenaGameOver);
+        EventosJuego.LanzarPerder();
+        CargarEscena(escenaGameOver);
     }
 
     public static void Reintentar()
@@ -124,13 +196,13 @@ public static class Escenas
         }
 
         ReiniciarProgreso();
-        SceneManager.LoadScene(ultimoNivel);
+        CargarEscena(ultimoNivel);
     }
 
     public static void IrAlMenu(string escenaMenu)
     {
         ReiniciarProgreso();
         ultimoNivel = null;
-        SceneManager.LoadScene(escenaMenu);
+        CargarEscena(escenaMenu);
     }
-}
+}

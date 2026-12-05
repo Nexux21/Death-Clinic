@@ -17,7 +17,8 @@ public abstract class ObjetoInteractuable : MonoBehaviour, IInteractuable
     // Un hijo puede deshabilitar la interacción temporalmente
     protected virtual bool Habilitado => true;
 
-    public bool PuedeInteractuar => HayHerramientaCorrecta();
+    // virtual: un hijo puede añadir condiciones extra (ej. huesos pendientes)
+    public virtual bool PuedeInteractuar => HayHerramientaCorrecta();
 
     // Método abstracto: cada hijo lo implementa a su manera (polimorfismo)
     public abstract void Interactuar();

@@ -680,6 +680,8 @@ MonoBehaviour:
   herramientaRequerida: Bisturi
   escenaDestino: Minijuego1
   idZona: 
+  requiereHuesosDisueltos: 1
+  senalBloqueada: {fileID: 0}
 --- !u!58 &141202195
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -766,7 +768,7 @@ SpriteRenderer:
   m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3029011140805842406, guid: fa0c82bef79262042ab9e08e145b36ce, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -990,6 +992,8 @@ MonoBehaviour:
   herramientaRequerida: Pinzas
   tipoOrgano: Bolitas
   volverAlInicioSiSeSuelta: 1
+  zonaRequerida: {fileID: 0}
+  avisoBloqueado: {fileID: 0}
 --- !u!58 &198970222
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1458,6 +1462,8 @@ MonoBehaviour:
   herramientaRequerida: Bisturi
   escenaDestino: Minijuego3
   idZona: 
+  requiereHuesosDisueltos: 1
+  senalBloqueada: {fileID: 0}
 --- !u!58 &232490769
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1544,7 +1550,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1435020863979610591, guid: b865fcf33bc11ab409763c8cd1065d24, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2086,6 +2092,8 @@ MonoBehaviour:
   herramientaRequerida: Pinzas
   tipoOrgano: Bolitas
   volverAlInicioSiSeSuelta: 1
+  zonaRequerida: {fileID: 0}
+  avisoBloqueado: {fileID: 0}
 --- !u!58 &569796633
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2207,7 +2215,7 @@ Transform:
   m_GameObject: {fileID: 610471432}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.04, y: -16.06, z: 0}
+  m_LocalPosition: {x: -0.17, y: 0.41, z: 0}
   m_LocalScale: {x: 0.53252155, y: 0.5672737, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2606,6 +2614,8 @@ MonoBehaviour:
   herramientaRequerida: Pinzas
   tipoOrgano: Bolitas
   volverAlInicioSiSeSuelta: 1
+  zonaRequerida: {fileID: 232490768}
+  avisoBloqueado: {fileID: 0}
 --- !u!1 &852743225
 GameObject:
   m_ObjectHideFlags: 0
@@ -4257,6 +4267,8 @@ MonoBehaviour:
   herramientaRequerida: Bisturi
   escenaDestino: Minijuego2
   idZona: 
+  requiereHuesosDisueltos: 1
+  senalBloqueada: {fileID: 0}
 --- !u!58 &1345685649
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4343,7 +4355,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3142845144950596429, guid: ce2c3e5094b98d042affeb2abfbf71f1, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5571,6 +5583,8 @@ MonoBehaviour:
   herramientaRequerida: Pinzas
   tipoOrgano: Bolitas
   volverAlInicioSiSeSuelta: 1
+  zonaRequerida: {fileID: 0}
+  avisoBloqueado: {fileID: 0}
 --- !u!58 &1676114298
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -5887,6 +5901,8 @@ MonoBehaviour:
   herramientaRequerida: Pinzas
   tipoOrgano: Corazon
   volverAlInicioSiSeSuelta: 1
+  zonaRequerida: {fileID: 141202194}
+  avisoBloqueado: {fileID: 0}
 --- !u!61 &1695639007
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7909,6 +7925,8 @@ MonoBehaviour:
   herramientaRequerida: Pinzas
   tipoOrgano: Nucleo
   volverAlInicioSiSeSuelta: 1
+  zonaRequerida: {fileID: 1345685648}
+  avisoBloqueado: {fileID: 0}
 --- !u!1 &2031051296
 GameObject:
   m_ObjectHideFlags: 0
@@ -7994,7 +8012,7 @@ Transform:
   m_GameObject: {fileID: 2031051296}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.1500027, y: -16.649998, z: 0}
+  m_LocalPosition: {x: -0.01, y: -0.19, z: 0}
   m_LocalScale: {x: 0.49490654, y: 0.47590542, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

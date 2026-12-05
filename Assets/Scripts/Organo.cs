@@ -5,6 +5,14 @@ public class Organo : MonoBehaviour
     [SerializeField] private string herramientaRequerida = "Pinzas";
     [SerializeField] private string tipoOrgano = "Corazon";
     [SerializeField] private bool volverAlInicioSiSeSuelta = true;
+    [Tooltip("Opcional. Si lo dejas vacío se usa nombre + posición inicial")]
+    [SerializeField] private string idOrgano = "";
+
+    [Header("Requisitos para agarrarlo")]
+    [Tooltip("Minijuego (ZonaOperacion) que hay que completar antes. Vacío = ninguno")]
+    [SerializeField] private ZonaOperacion zonaRequerida;
+    [Tooltip("Aviso tipo 'Aún no puedes tomarlo' (opcional, hijo del órgano)")]
+    [SerializeField] private GameObject avisoBloqueado;
 
     // Solo un órgano en la mano a la vez
     private static Organo organoActual;
@@ -13,10 +21,17 @@ public class Organo : MonoBehaviour
     private Herramienta herramientaQueLoLleva;
     private Vector3 offset;
     private Vector3 posicionInicial;
+    private string idFinal;
 
     public string TipoOrgano => tipoOrgano;
+    public string IdOrgano => idFinal;
     public bool EstaAgarrado => herramientaQueLoLleva != null;
     public bool Depositado { get; private set; }
+
+    // Bloqueado mientras queden huesos o falte completar su minijuego
+    public bool Bloqueado =>
+        Hueso.QuedanHuesos ||
+        (zonaRequerida != null && !Escenas.EstaCompletada(zonaRequerida.Id));
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reiniciar()
@@ -28,6 +43,34 @@ public class Organo : MonoBehaviour
     {
         col = GetComponent<Collider2D>();
         posicionInicial = transform.position;
+
+        // El id se calcula una sola vez, antes de que el órgano se mueva
+        idFinal = idOrgano != ""
+            ? idOrgano
+            : gameObject.name + "@" +
+              posicionInicial.x.ToString("F1") + "," +
+              posicionInicial.y.ToString("F1");
+
+        if (avisoBloqueado != null) avisoBloqueado.SetActive(false);
+    }
+
+    void Start()
+    {
+        // Si ya estaba depositado antes de salir de la escena (por ir a un minijuego),
+        // vuelve a la bandeja, en el mismo sitio donde lo dejaste
+        if (Escenas.TryObtenerDeposito(idFinal, out Escenas.DepositoOrgano deposito))
+        {
+            foreach (ZonaOrganos zona in ZonaOrganos.Todas)
+            {
+                if (zona.Id == deposito.idBandeja)
+                {
+                    zona.RestaurarOrgano();
+                    break;
+                }
+            }
+
+            Depositar(deposito.posicion);
+        }
     }
 
     void Update()
@@ -36,6 +79,7 @@ public class Organo : MonoBehaviour
 
         if (!EstaAgarrado)
         {
+            ActualizarAviso();
             IntentarAgarrar();
             return;
         }
@@ -59,23 +103,42 @@ public class Organo : MonoBehaviour
             transform.position = herramientaQueLoLleva.transform.position + offset;
     }
 
+    // true si la herramienta correcta, en la mano, está tocando al órgano
+    bool HerramientaTocando()
+    {
+        Herramienta h = Herramienta.HerramientaActual;
+        if (h == null) return false;
+
+        if (herramientaRequerida != "" && h.nombreHerramienta != herramientaRequerida)
+            return false;
+
+        Collider2D hCol = h.GetComponent<Collider2D>();
+        return hCol != null && col.Distance(hCol).isOverlapped;
+    }
+
+    // Muestra el aviso si traigo la herramienta pero el órgano sigue bloqueado
+    void ActualizarAviso()
+    {
+        if (avisoBloqueado == null) return;
+
+        bool mostrar = Bloqueado && HerramientaTocando();
+        if (avisoBloqueado.activeSelf != mostrar)
+            avisoBloqueado.SetActive(mostrar);
+    }
+
     void IntentarAgarrar()
     {
         if (!Input.GetMouseButtonDown(0)) return;
         if (organoActual != null) return;
 
-        // NUEVO: no se puede agarrar nada mientras queden huesos
-        if (Hueso.QuedanHuesos) return;
+        // No se puede agarrar mientras queden huesos o falte su minijuego
+        if (Bloqueado) return;
 
         Herramienta h = Herramienta.HerramientaActual;
         if (h == null) return;
         if (h.FrameAgarrada == Time.frameCount) return;
 
-        if (herramientaRequerida != "" && h.nombreHerramienta != herramientaRequerida)
-            return;
-
-        Collider2D hCol = h.GetComponent<Collider2D>();
-        if (hCol == null || !col.Distance(hCol).isOverlapped) return;
+        if (!HerramientaTocando()) return;
 
         herramientaQueLoLleva = h;
         organoActual = this;
@@ -110,6 +173,8 @@ public class Organo : MonoBehaviour
         Depositado = true;
         herramientaQueLoLleva = null;
         organoActual = null;
+
+        if (avisoBloqueado != null) avisoBloqueado.SetActive(false);
     }
 
     // Versión que además lo mueve a un punto concreto
@@ -118,4 +183,4 @@ public class Organo : MonoBehaviour
         Depositar();
         transform.position = destino;
     }
-}
+}

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.SceneManagement;
 
 public class ZonaOrganos : MonoBehaviour
 {
@@ -23,8 +22,14 @@ public class ZonaOrganos : MonoBehaviour
     [SerializeField] private float retraso = 1f;
     [SerializeField] private UnityEvent alCompletar;
 
+    [Header("Identificación")]
+    [Tooltip("Único por bandeja (si lo dejas vacío usa el nombre del objeto)")]
+    [SerializeField] private string idBandeja = "";
+
     private Collider2D zonaCol;
     private int depositados;
+
+    public string Id => idBandeja != "" ? idBandeja : gameObject.name;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reiniciar()
@@ -73,6 +78,9 @@ public class ZonaOrganos : MonoBehaviour
             organo.Depositar();
         }
 
+        // Se recuerda para que siga en la bandeja al volver de un minijuego
+        Escenas.RegistrarOrganoDepositado(organo.IdOrgano, Id, organo.transform.position);
+
         Debug.Log("Depositado: " + organo.TipoOrgano +
                   " (" + depositados + "/" + organosNecesarios + ")");
 
@@ -80,6 +88,13 @@ public class ZonaOrganos : MonoBehaviour
             Completar();
 
         return true;
+    }
+
+    // Lo llama un órgano que ya estaba depositado cuando se recarga la escena:
+    // cuenta como entregado, sin disparar la victoria ni mover nada
+    public void RestaurarOrgano()
+    {
+        depositados++;
     }
 
     void Completar()
@@ -106,6 +121,7 @@ public class ZonaOrganos : MonoBehaviour
 
     void CargarEscena()
     {
-        SceneManager.LoadScene(escenaAlCompletar);
+        // Registra la victoria (récord, estadísticas) y carga la escena
+        Escenas.IrAVictoria(escenaAlCompletar);
     }
 }
