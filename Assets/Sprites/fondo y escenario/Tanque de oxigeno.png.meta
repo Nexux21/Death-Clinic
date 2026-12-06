@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c213f1b8fc678624d9682e3803742e65
+guid: 53dbd753a1cd64a438d53eb5a49781a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4067957523847620855
-    second: pantalla-Completaste el minijuego_0
+      213: -7722643582868923716
+    second: Tanque de oxigeno_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pantalla-Completaste el minijuego_0
+      name: Tanque de oxigeno_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1280
-        height: 720
+        x: 758
+        y: 153
+        width: 225
+        height: 1460
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7f8a052a0d9447830800000000000000
-      internalID: 4067957523847620855
+      spriteID: cbad524e398a3d490800000000000000
+      internalID: -7722643582868923716
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pantalla-Completaste el minijuego_0: 4067957523847620855
+      Tanque de oxigeno_0: -7722643582868923716
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

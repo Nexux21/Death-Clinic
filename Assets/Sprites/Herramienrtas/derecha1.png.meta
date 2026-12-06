@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d535535d639d11a4fb3bb2bb8ed55215
+guid: 9ac599fc591e5ba4aa16e002083026b1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6750575010807348071
-    second: WhatsApp Image 2026-11-24 at 2.00.52 PM 2_0
+      213: -1268989963462206238
+    second: derecha1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,56 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WhatsApp Image 2026-11-24 at 2.00.52 PM 2_0
+      name: derecha1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 774
-        height: 262
+        x: 302
+        y: 851
+        width: 475
+        height: 399
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76bfcccc43cdead50800000000000000
-      internalID: 6750575010807348071
+      spriteID: 2ec9c440a54a36ee0800000000000000
+      internalID: -1268989963462206238
       vertices: []
       indices: 
       edges: []
@@ -174,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      WhatsApp Image 2026-11-24 at 2.00.52 PM 2_0: 6750575010807348071
+      derecha1_0: -1268989963462206238
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
