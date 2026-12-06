@@ -6,7 +6,14 @@ public class MenuSystem : MonoBehaviour
     {
         Escenas.CargarEscena("Nivel");
     }
-
+    public void Retry()
+    {
+        Escenas.CargarEscena("Nivel");
+    }
+    public void Menu()
+    {
+        Escenas.CargarEscena("Menu");
+    }
     public void SalirJuego()
     {
         Application.Quit();
