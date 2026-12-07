@@ -59,6 +59,19 @@ public class Oxigeno : MonoBehaviour, IRecursoLimitado
             });
     }
 
+    // El Oxigeno de la escena actual (null si esta escena no tiene uno)
+    public static Oxigeno Instancia { get; private set; }
+
+    void OnEnable()
+    {
+        Instancia = this;
+    }
+
+    void OnDisable()
+    {
+        if (Instancia == this) Instancia = null;
+    }
+
     void Start()
     {
         // Si ya había oxígeno guardado (vengo de otra escena), continúo desde ahí,
@@ -75,6 +88,7 @@ public class Oxigeno : MonoBehaviour, IRecursoLimitado
 
         Guardar();
         activo = iniciarAutomaticamente;
+        if (activo) RegistrarEnReloj();
         ActualizarVisual();
     }
 
@@ -143,7 +157,17 @@ public class Oxigeno : MonoBehaviour, IRecursoLimitado
         ActualizarVisual();
     }
 
-    public void Iniciar() => activo = true;
+    public void Iniciar()
+    {
+        activo = true;
+        RegistrarEnReloj();
+    }
+
+    // Avisa al RelojDeFondo cómo seguir gastando oxígeno cuando esta escena ya no tenga Oxigeno
+    void RegistrarEnReloj()
+    {
+        RelojDeFondo.RegistrarOxigeno(consumoPorSegundo, escenaGameOver);
+    }
     public void Detener() => activo = false;
 
     public void GastarOxigeno(float cantidad)

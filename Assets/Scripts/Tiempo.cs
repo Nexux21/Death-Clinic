@@ -56,6 +56,19 @@ public class Temporizador : MonoBehaviour, IRecursoLimitado
             });
     }
 
+    // El Temporizador de la escena actual (null si esta escena no tiene uno)
+    public static Temporizador Instancia { get; private set; }
+
+    void OnEnable()
+    {
+        Instancia = this;
+    }
+
+    void OnDisable()
+    {
+        if (Instancia == this) Instancia = null;
+    }
+
     void Start()
     {
         // Si ya había tiempo guardado (vengo de otra escena), continúo desde ahí
@@ -65,6 +78,7 @@ public class Temporizador : MonoBehaviour, IRecursoLimitado
 
         Escenas.GuardarTiempo(tiempoRestante);
         corriendo = iniciarAutomaticamente;
+        if (corriendo) RegistrarEnReloj();
         ActualizarVisual();
     }
 
@@ -109,7 +123,17 @@ public class Temporizador : MonoBehaviour, IRecursoLimitado
 
     // --- Métodos públicos (puedes llamarlos desde otros scripts o eventos) ---
 
-    public void Iniciar() => corriendo = true;
+    public void Iniciar()
+    {
+        corriendo = true;
+        RegistrarEnReloj();
+    }
+
+    // Avisa al RelojDeFondo cómo seguir contando cuando esta escena ya no tenga Temporizador
+    void RegistrarEnReloj()
+    {
+        RelojDeFondo.RegistrarTiempo(aceleracionPorMinijuego, velocidadMaxima, escenaGameOver);
+    }
     public void Detener() => corriendo = false;
 
     public void RestarTiempo(float segundos)

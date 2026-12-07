@@ -185,7 +185,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3645802366547840357, guid: 30fd64788033e2c42b1b5f6435ec5594, type: 3}
+  m_Sprite: {fileID: 3645802366547840357, guid: 58d4f2b8f77efda4ab75fd6f894e55f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -840,15 +840,5 @@ SceneRoots:
   - {fileID: 2030903092}
   - {fileID: 1700316444}
   - {fileID: 492625225}
-HEAD
-HEAD
   - {fileID: 323531082}
-
   - {fileID: 2087926821}
-e8c2f0e36b33d33f79e32cdcb1c95b64c25d2801
- HEAD
-  - {fileID: 323531082}
-
-  - {fileID: 2087926821}
- e8c2f0e36b33d33f79e32cdcb1c95b64c25d2801
- be8a2d2becbbc1014bb7275cff5901f569add5c4

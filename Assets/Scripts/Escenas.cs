@@ -45,6 +45,8 @@ public static class Escenas
         tiempoGuardado = -1f;
         oxigenoGuardado = -1f;
         recargasGuardadas = -1;
+
+        RelojDeFondo.Parar();
     }
 
     // --- Carga segura de escenas ---
@@ -164,12 +166,25 @@ public static class Escenas
 
     // --- Victoria, Game Over, Retry y Menú ---
 
+    // Empieza una partida NUEVA: borra todo el progreso y carga el nivel.
+    // Úsalo en el botón Play del menú.
+    public static void IniciarPartida(string escenaNivel)
+    {
+        ReiniciarProgreso();
+        ultimoNivel = null;
+        CargarEscena(escenaNivel);
+    }
+
     // Úsalo en vez de SceneManager.LoadScene("Victory")
     public static void IrAVictoria(string escenaVictoria)
     {
         // Lo que sobraba en el temporizador (0 si no hay temporizador en el nivel)
         float tiempoRestante = tiempoGuardado > 0f ? tiempoGuardado : 0f;
 
+        // Recordar el nivel para poder reintentarlo desde la pantalla de Victory
+        ultimoNivel = SceneManager.GetActiveScene().name;
+
+        RelojDeFondo.Parar();
         EventosJuego.LanzarGanar(tiempoRestante);
         CargarEscena(escenaVictoria);
     }
@@ -182,6 +197,7 @@ public static class Escenas
             ? escenaAnterior
             : SceneManager.GetActiveScene().name;
 
+        RelojDeFondo.Parar();
         EventosJuego.LanzarPerder();
         CargarEscena(escenaGameOver);
     }

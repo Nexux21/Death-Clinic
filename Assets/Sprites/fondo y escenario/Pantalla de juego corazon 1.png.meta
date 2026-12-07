@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9c350d3ae955bb54ba8417028265d2d5
+guid: 58d4f2b8f77efda4ab75fd6f894e55f6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 902360035419609685
-    second: Boton2_0
+      213: 3645802366547840357
+    second: Pantalla de juego corazon_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Boton2_0
+      name: Pantalla de juego corazon_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 526
-        height: 163
+        width: 1280
+        height: 720
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 55ad1badba3d58c00800000000000000
-      internalID: 902360035419609685
+      spriteID: 56dcc53afed789230800000000000000
+      internalID: 3645802366547840357
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Boton2_0: 902360035419609685
+      Pantalla de juego corazon_0: 3645802366547840357
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

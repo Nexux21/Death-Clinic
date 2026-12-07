@@ -295,8 +295,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.127}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.7354, y: -0.7111}
-  m_SizeDelta: {x: 854.9747, y: 375.8847}
+  m_AnchoredPosition: {x: -0.0146, y: 8.2087}
+  m_SizeDelta: {x: 1367.4, y: 663.3892}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &278676137
 MonoBehaviour:
@@ -318,7 +318,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -431191219875947888, guid: 93fa5b78d105e3545a6564f05b692834, type: 3}
+  m_Sprite: {fileID: -5822995853912883176, guid: efde240077e679f498d10befcf034d67, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -348,6 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e28fc4cdf79e94e8981afca1f03184, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSystem
+  escenaNivel: Nivel
 --- !u!1 &439701233
 GameObject:
   m_ObjectHideFlags: 0
@@ -787,8 +788,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 274, y: -118}
-  m_SizeDelta: {x: 255.3531, y: 68.37}
+  m_AnchoredPosition: {x: 439.4677, y: -207.11}
+  m_SizeDelta: {x: 410.2885, y: 109.84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1209022542
 MonoBehaviour:
@@ -859,7 +860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1101,8 +1102,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.9051, y: -118}
-  m_SizeDelta: {x: 267.784, y: 68.3672}
+  m_AnchoredPosition: {x: -3.5305, y: -207.1069}
+  m_SizeDelta: {x: 422.7228, y: 109.841}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2031247033
 MonoBehaviour:
@@ -1173,7 +1174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

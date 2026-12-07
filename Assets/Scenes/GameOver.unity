@@ -430,8 +430,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00051689, y: -0.00099564}
-  m_SizeDelta: {x: 837, y: 358}
+  m_AnchoredPosition: {x: 0, y: -0.00051116943}
+  m_SizeDelta: {x: 1366, y: 650}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &820995860
 MonoBehaviour:
@@ -483,6 +483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e28fc4cdf79e94e8981afca1f03184, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSystem
+  escenaNivel: Nivel
 --- !u!1 &1076662135
 GameObject:
   m_ObjectHideFlags: 0
@@ -519,8 +520,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 212, y: -18}
-  m_SizeDelta: {x: 303.8116, y: 85.0693}
+  m_AnchoredPosition: {x: 360.7494, y: -50.1654}
+  m_SizeDelta: {x: 479.3104, y: 100.3301}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1076662137
 MonoBehaviour:
@@ -1059,8 +1060,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 212, y: -122}
-  m_SizeDelta: {x: 303.81, y: 75.0269}
+  m_AnchoredPosition: {x: 360.74976, y: -211.35318}
+  m_SizeDelta: {x: 479.31, y: 101.7333}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1763952872
 MonoBehaviour:
