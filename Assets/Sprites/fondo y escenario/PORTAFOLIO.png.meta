@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 09b6a56f81d7e2449b24edc3259b7a84
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -387097964544076630
+    second: PORTAFOLIO_0
+  - first:
+      213: 4211593037550730107
+    second: PORTAFOLIO_1
+  - first:
+      213: -1616057535937685461
+    second: PORTAFOLIO_2
+  - first:
+      213: 753041202232552863
+    second: PORTAFOLIO_3
+  - first:
+      213: 387159546297556469
+    second: PORTAFOLIO_4
+  - first:
+      213: -176809248812235960
+    second: PORTAFOLIO_5
+  - first:
+      213: 2112744798003213137
+    second: PORTAFOLIO_6
+  - first:
+      213: -3788691910046009459
+    second: PORTAFOLIO_7
+  - first:
+      213: 7341552296534634710
+    second: PORTAFOLIO_8
+  - first:
+      213: 2763601235795938100
+    second: PORTAFOLIO_9
+  - first:
+      213: 7789269058798045818
+    second: PORTAFOLIO_10
+  - first:
+      213: 2674372239244619376
+    second: PORTAFOLIO_11
+  - first:
+      213: 2819706090235285228
+    second: PORTAFOLIO_12
+  - first:
+      213: -3374659203705902
+    second: PORTAFOLIO_13
+  - first:
+      213: 8766770668424740726
+    second: PORTAFOLIO_14
+  - first:
+      213: 9189897824528653166
+    second: PORTAFOLIO_15
+  - first:
+      213: -5840339016713152021
+    second: PORTAFOLIO_16
+  - first:
+      213: -3089710823779638167
+    second: PORTAFOLIO_17
+  - first:
+      213: 6982423944265351608
+    second: PORTAFOLIO_18
+  - first:
+      213: -2893798956703934766
+    second: PORTAFOLIO_19
+  - first:
+      213: -9180793372259426798
+    second: PORTAFOLIO_20
+  - first:
+      213: -5762659264320765571
+    second: PORTAFOLIO_21
+  - first:
+      213: -3452082529555791700
+    second: PORTAFOLIO_22
+  - first:
+      213: 3069764606053729942
+    second: PORTAFOLIO_23
+  - first:
+      213: -6924231880868856985
+    second: PORTAFOLIO_24
+  - first:
+      213: 6336563609781385421
+    second: PORTAFOLIO_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PORTAFOLIO_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 256
+        width: 1076
+        height: 1437
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4d212c370c0aaf0800000000000000
+      internalID: -387097964544076630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_1
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 1156
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b38bdbd85927a30800000000000000
+      internalID: 4211593037550730107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_2
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 907
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2857d9bb3c9299e0800000000000000
+      internalID: -1616057535937685461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_3
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 772
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ded40dbf6537a00800000000000000
+      internalID: 753041202232552863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_4
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 778
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd977c5e877f5500800000000000000
+      internalID: 387159546297556469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_5
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 750
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8430b8bcce8db8df0800000000000000
+      internalID: -176809248812235960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_6
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 726
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1533902333af15d10800000000000000
+      internalID: 2112744798003213137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_7
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 733
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87bf4af7ccdb6bc0800000000000000
+      internalID: -3788691910046009459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_8
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 675
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d076ee9aee62e560800000000000000
+      internalID: 7341552296534634710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_9
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 670
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b82788ea84a5620800000000000000
+      internalID: 2763601235795938100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_10
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 657
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a499d80fa091c60800000000000000
+      internalID: 7789269058798045818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_11
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 634
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e6755d1674d1520800000000000000
+      internalID: 2674372239244619376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_12
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 595
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceeca77efbb912720800000000000000
+      internalID: 2819706090235285228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_13
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 180
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3dcece3c204fff0800000000000000
+      internalID: -3374659203705902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_14
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 198
+        width: 37
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f35ce7973d9a970800000000000000
+      internalID: 8766770668424740726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_15
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 199
+        width: 39
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b5a299163198f70800000000000000
+      internalID: 9189897824528653166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_16
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 193
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be955f49b92f2fea0800000000000000
+      internalID: -5840339016713152021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_17
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 158
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9646fe130642f15d0800000000000000
+      internalID: -3089710823779638167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_18
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 186
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b14e15359d86e060800000000000000
+      internalID: 6982423944265351608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_19
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 174
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d6144e4e2927d7d0800000000000000
+      internalID: -2893798956703934766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_20
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 149
+        width: 43
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e5732e115479080800000000000000
+      internalID: -9180793372259426798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_21
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 128
+        width: 40
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d710c845eebe600b0800000000000000
+      internalID: -5762659264320765571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_22
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 138
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0ce72ba3db710d0800000000000000
+      internalID: -3452082529555791700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_23
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 130
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69646e715aef99a20800000000000000
+      internalID: 3069764606053729942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_24
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 97
+        width: 8
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b706e5acf28ef90800000000000000
+      internalID: -6924231880868856985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PORTAFOLIO_25
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 1040
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8bfa1d70fffe750800000000000000
+      internalID: 6336563609781385421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PORTAFOLIO_0: -387097964544076630
+      PORTAFOLIO_1: 4211593037550730107
+      PORTAFOLIO_10: 7789269058798045818
+      PORTAFOLIO_11: 2674372239244619376
+      PORTAFOLIO_12: 2819706090235285228
+      PORTAFOLIO_13: -3374659203705902
+      PORTAFOLIO_14: 8766770668424740726
+      PORTAFOLIO_15: 9189897824528653166
+      PORTAFOLIO_16: -5840339016713152021
+      PORTAFOLIO_17: -3089710823779638167
+      PORTAFOLIO_18: 6982423944265351608
+      PORTAFOLIO_19: -2893798956703934766
+      PORTAFOLIO_2: -1616057535937685461
+      PORTAFOLIO_20: -9180793372259426798
+      PORTAFOLIO_21: -5762659264320765571
+      PORTAFOLIO_22: -3452082529555791700
+      PORTAFOLIO_23: 3069764606053729942
+      PORTAFOLIO_24: -6924231880868856985
+      PORTAFOLIO_25: 6336563609781385421
+      PORTAFOLIO_3: 753041202232552863
+      PORTAFOLIO_4: 387159546297556469
+      PORTAFOLIO_5: -176809248812235960
+      PORTAFOLIO_6: 2112744798003213137
+      PORTAFOLIO_7: -3788691910046009459
+      PORTAFOLIO_8: 7341552296534634710
+      PORTAFOLIO_9: 2763601235795938100
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
